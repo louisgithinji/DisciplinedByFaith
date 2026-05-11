@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>God · Gym · Growth</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D48A;
+    --dark: #0E0E0E;
+    --dark2: #1A1A1A;
+    --dark3: #252525;
+    --border: rgba(201,168,76,0.2);
+    --text: #F2EDE4;
+    --muted: #8A8070;
+    --green: #5A8A5A;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 40px 20px 24px;
+    border-bottom: 0.5px solid var(--border);
+    background: linear-gradient(180deg, #1A1308 0%, var(--dark) 100%);
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 7vw, 48px);
+    letter-spacing: 0.06em;
+    color: var(--gold);
+  }
+  .header-title span { color: var(--text); font-style: italic; }
+  .header-date {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .streak-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    background: var(--dark3);
+    border: 0.5px solid var(--border);
+    border-radius: 99px;
+    padding: 5px 14px;
+    font-size: 13px;
+    color: var(--gold-light);
+  }
+  .streak-icon { font-size: 16px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 20px 16px 0;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 8px 20px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 0.5px solid var(--border);
+    border-radius: 99px;
+    background: transparent;
+    color: var(--muted);
+    transition: all .2s;
+  }
+  .tab:hover { color: var(--text); border-color: var(--gold); }
+  .tab.active { background: var(--gold); color: var(--dark); border-color: var(--gold); font-weight: 500; }
+
+  /* Layout */
+  .content { max-width: 640px; margin: 0 auto; padding: 24px 16px 0; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Metric grid */
+  .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .metric {
+    background: var(--dark2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .metric-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .metric-val { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--gold-light); }
+
+  /* Cards */
+  .card {
+    background: var(--dark2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .card-title {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  /* Form elements */
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    background: var(--dark3);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    padding: 9px 12px;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--gold); }
+  .field textarea { resize: vertical; min-height: 70px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Buttons */
+  .btn {
+    padding: 8px 20px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    cursor: pointer;
+    border-radius: 8px;
+    border: 0.5px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    transition: all .15s;
+  }
+  .btn:hover { border-color: var(--gold); color: var(--gold); }
+  .btn:active { transform: scale(.97); }
+  .btn-gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark);
+    font-weight: 500;
+  }
+  .btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--dark); }
+  .btn-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+  /* Check items */
+  .check-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--border); }
+  .check-row:last-child { border-bottom: none; }
+  .check-box {
+    width: 24px; height: 24px; border-radius: 6px;
+    border: 0.5px solid var(--border);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    background: var(--dark3);
+    transition: all .15s;
+  }
+  .check-box.done { background: var(--gold); border-color: var(--gold); }
+  .check-box svg { width: 14px; height: 14px; }
+  .check-label { font-size: 14px; color: var(--text); }
+  .check-label.done { text-decoration: line-through; color: var(--muted); }
+
+  /* Log items */
+  .log-item { padding: 8px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+  .log-item:last-child { border-bottom: none; }
+  .log-item strong { color: var(--gold-light); font-weight: 500; }
+  .log-note { font-size: 12px; color: var(--muted); margin-top: 3px; font-style: italic; }
+
+  /* Habit rows */
+  .habit-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--border); }
+  .habit-row:last-child { border-bottom: none; }
+  .del-btn { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 18px; padding: 0 4px; transition: color .15s; }
+  .del-btn:hover { color: #c0504d; }
+
+  /* Add row */
+  .add-row { display: flex; gap: 8px; margin-top: 14px; }
+  .add-row input {
+    flex: 1;
+    background: var(--dark3);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 8px 12px;
+    outline: none;
+  }
+  .add-row input:focus { border-color: var(--gold); }
+
+  /* Progress bars */
+  .prog-row { margin-bottom: 16px; }
+  .prog-header { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .prog-name { font-weight: 500; color: var(--text); }
+  .prog-pct { color: var(--muted); }
+  .prog-bg { background: var(--dark3); border-radius: 99px; height: 6px; overflow: hidden; }
+  .prog-fill { height: 6px; border-radius: 99px; background: var(--gold); transition: width .5s ease; }
+
+  /* Overall score */
+  .score-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 56px;
+    color: var(--gold);
+    text-align: center;
+    line-height: 1;
+    padding: 20px 0 8px;
+  }
+  .score-sub { text-align: center; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
+
+  /* Scripture card */
+  .verse-card {
+    background: linear-gradient(135deg, #1A1308, #0E0E0E);
+    border: 0.5px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .verse-text { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 17px; color: var(--text); line-height: 1.6; margin-bottom: 8px; }
+  .verse-ref { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+
+  /* Footer */
+  .footer { text-align: center; padding: 32px 16px 0; font-size: 12px; color: var(--muted); letter-spacing: 0.05em; }
+
+  @media (max-width: 480px) {
+    .metric-val { font-size: 18px; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-title">God · <span>Gym</span> · Growth</div>
+  <div class="header-date" id="dateLabel"></div>
+  <div class="streak-wrap">
+    <span class="streak-icon">🔥</span>
+    <span id="streakCount">0</span> day streak
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('god',this)">✝ God</button>
+  <button class="tab" onclick="switchTab('gym',this)">⚡ Gym</button>
+  <button class="tab" onclick="switchTab('growth',this)">🌱 Growth</button>
+  <button class="tab" onclick="switchTab('overview',this)">📊 Overview</button>
+</div>
+
+<div class="content">
+
+  <!-- GOD -->
+  <div class="section active" id="sec-god">
+
+    <div class="verse-card">
+      <div class="verse-text" id="verseText">"I can do all things through Christ who strengthens me."</div>
+      <div class="verse-ref" id="verseRef">Philippians 4:13</div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric"><div class="metric-label">Prayers</div><div class="metric-val" id="m-prayer">0/3</div></div>
+      <div class="metric"><div class="metric-label">Bible (min)</div><div class="metric-val" id="m-bible">0</div></div>
+      <div class="metric"><div class="metric-label">Devotion</div><div class="metric-val" id="m-devote">—</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Prayer checklist</div>
+      <div id="godChecks"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Log Bible reading</div>
+      <div class="field-row">
+        <div class="field"><label>Minutes read</label><input type="number" id="bibleMin" min="0" placeholder="15"></div>
+        <div class="field"><label>Passage</label><input type="text" id="biblePassage" placeholder="e.g. Psalms 23"></div>
+      </div>
+      <div class="field"><label>Reflection</label><textarea id="bibleNote" placeholder="What spoke to you today?"></textarea></div>
+      <div class="btn-row"><button class="btn btn-gold" onclick="logBible()">Save entry</button></div>
+    </div>
+
+    <div class="card" id="godLogCard" style="display:none">
+      <div class="card-title">Recent readings</div>
+      <div id="godLog"></div>
+    </div>
+  </div>
+
+  <!-- GYM -->
+  <div class="section" id="sec-gym">
+    <div class="metric-grid">
+      <div class="metric"><div class="metric-label">Exercises</div><div class="metric-val" id="m-workouts">0</div></div>
+      <div class="metric"><div class="metric-label">Sets</div><div class="metric-val" id="m-sets">0</div></div>
+      <div class="metric"><div class="metric-label">Body (kg)</div><div class="metric-val" id="m-weight">—</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Log a set</div>
+      <div class="field"><label>Exercise</label><input type="text" id="gymExercise" placeholder="e.g. Bench Press"></div>
+      <div class="field-row">
+        <div class="field"><label>Weight (kg)</label><input type="number" id="gymWeight" min="0" placeholder="60"></div>
+        <div class="field"><label>Reps</label><input type="number" id="gymReps" min="0" placeholder="10"></div>
+      </div>
+      <div class="field"><label>Sets</label><input type="number" id="gymSets" min="1" value="3" placeholder="3"></div>
+      <div class="btn-row"><button class="btn btn-gold" onclick="logGym()">Log set</button></div>
+    </div>
+
+    <div class="card" id="gymLogCard" style="display:none">
+      <div class="card-title">Today's workout</div>
+      <div id="gymLog"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Body weight</div>
+      <div class="field"><label>Weight (kg)</label><input type="number" id="bodyWeight" min="0" step="0.1" placeholder="75.0"></div>
+      <div class="btn-row"><button class="btn btn-gold" onclick="logBodyWeight()">Save</button></div>
+    </div>
+  </div>
+
+  <!-- GROWTH -->
+  <div class="section" id="sec-growth">
+    <div class="metric-grid">
+      <div class="metric"><div class="metric-label">Habits</div><div class="metric-val" id="m-habits">0/0</div></div>
+      <div class="metric"><div class="metric-label">Goals</div><div class="metric-val" id="m-goals">0</div></div>
+      <div class="metric"><div class="metric-label">Journal</div><div class="metric-val" id="m-journal">—</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Daily habits</div>
+      <div id="habitList"></div>
+      <div class="add-row">
+        <input type="text" id="newHabit" placeholder="Add a new habit...">
+        <button class="btn" onclick="addHabit()">Add</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Goals</div>
+      <div id="goalList"></div>
+      <div class="add-row">
+        <input type="text" id="newGoal" placeholder="Add a goal...">
+        <button class="btn" onclick="addGoal()">Add</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Journal</div>
+      <textarea id="journalText" placeholder="How was your day? What are you grateful for? What did you learn?" style="width:100%;min-height:120px;background:var(--dark3);border:0.5px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:300;padding:10px 12px;outline:none;resize:vertical"></textarea>
+      <div class="btn-row"><button class="btn btn-gold" onclick="saveJournal()">Save entry</button></div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="section" id="sec-overview">
+    <div class="score-big" id="ov-score">0%</div>
+    <div class="score-sub">Today's overall score</div>
+
+    <div class="metric-grid">
+      <div class="metric"><div class="metric-label">Days tracked</div><div class="metric-val" id="ov-days">1</div></div>
+      <div class="metric"><div class="metric-label">Best streak</div><div class="metric-val" id="ov-best">0</div></div>
+      <div class="metric"><div class="metric-label">This week</div><div class="metric-val" id="ov-week">0/7</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Progress breakdown</div>
+      <div id="progressBars"></div>
+    </div>
+
+    <div class="card" style="text-align:center;padding:24px">
+      <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--gold-light);margin-bottom:8px">Daily reflection</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:16px">End your day with intention. Review what you did, what you learned, and what tomorrow holds.</div>
+      <button class="btn btn-gold" onclick="openReflect()" style="width:100%;padding:12px">Reflect on my day</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">Built for your journey · God · Gym · Growth</div>
+
+<script>
+const verses = [
+  {text:"I can do all things through Christ who strengthens me.", ref:"Philippians 4:13"},
+  {text:"The Lord is my shepherd; I shall not want.", ref:"Psalms 23:1"},
+  {text:"Trust in the Lord with all your heart and lean not on your own understanding.", ref:"Proverbs 3:5"},
+  {text:"For I know the plans I have for you, declares the Lord, plans to prosper you.", ref:"Jeremiah 29:11"},
+  {text:"Be strong and courageous. Do not be afraid; do not be discouraged.", ref:"Joshua 1:9"},
+  {text:"Do you not know that your bodies are temples of the Holy Spirit?", ref:"1 Corinthians 6:19"},
+  {text:"Whatever you do, work at it with all your heart, as working for the Lord.", ref:"Colossians 3:23"}
+];
+
+const today = new Date();
+document.getElementById('dateLabel').textContent = today.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const v = verses[today.getDay() % verses.length];
+document.getElementById('verseText').textContent = '"' + v.text + '"';
+document.getElementById('verseRef').textContent = v.ref;
+
+const STORAGE_KEY = 'ggg_tracker_' + today.toISOString().slice(0,10);
+
+function loadState() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    if (s) return JSON.parse(s);
+  } catch(e) {}
+  return {
+    god: { prayers: [], bibleMin: 0, log: [] },
+    gym: { sets: [], bodyWeight: null },
+    growth: {
+      habits: [{name:'Drink water',done:false},{name:'Meditate',done:false},{name:'Read 10 pages',done:false}],
+      goals: [{name:'Run 5km',done:false},{name:'Learn something new',done:false}],
+      journal: ''
+    },
+    streak: 0, bestStreak: 0, daysTracked: 1, weekDays: 0
+  };
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+let state = loadState();
+
+const godItems = ['Morning prayer','Evening prayer','Midday prayer'];
+
+function renderGodChecks() {
+  const d = document.getElementById('godChecks');
+  d.innerHTML = godItems.map((item,i) => {
+    const done = state.god.prayers.includes(i);
+    return `<div class="check-row">
+      <div class="check-box ${done?'done':''}" onclick="togglePrayer(${i})">
+        ${done?`<svg viewBox="0 0 14 14" fill="none"><polyline points="2,7 5.5,10.5 12,3" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round"/></svg>`:''}
+      </div>
+      <div class="check-label ${done?'done':''}">${item}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('m-prayer').textContent = state.god.prayers.length + '/3';
+  updateOverview();
+}
+
+function togglePrayer(i) {
+  const idx = state.god.prayers.indexOf(i);
+  if (idx > -1) state.god.prayers.splice(idx,1); else state.god.prayers.push(i);
+  renderGodChecks(); saveState();
+}
+
+function logBible() {
+  const min = parseInt(document.getElementById('bibleMin').value) || 0;
+  const passage = document.getElementById('biblePassage').value.trim();
+  const note = document.getElementById('bibleNote').value.trim();
+  if (!min && !passage) return;
+  state.god.bibleMin += min;
+  state.god.log.unshift({min, passage, note, time: new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+  document.getElementById('bibleMin').value = '';
+  document.getElementById('biblePassage').value = '';
+  document.getElementById('bibleNote').value = '';
+  document.getElementById('m-bible').textContent = state.god.bibleMin;
+  renderGodLog(); updateOverview(); saveState();
+}
+
+function renderGodLog() {
+  const c = document.getElementById('godLogCard');
+  const d = document.getElementById('godLog');
+  if (!state.god.log.length) { c.style.display='none'; return; }
+  c.style.display = 'block';
+  d.innerHTML = state.god.log.slice(0,5).map(e =>
+    `<div class="log-item"><strong>${e.passage||'Reading'}</strong> · ${e.min} min · ${e.time}${e.note?`<div class="log-note">${e.note}</div>`:''}</div>`
+  ).join('');
+}
+
+function logGym() {
+  const ex = document.getElementById('gymExercise').value.trim();
+  const wt = parseFloat(document.getElementById('gymWeight').value) || 0;
+  const reps = parseInt(document.getElementById('gymReps').value) || 0;
+  const sets = parseInt(document.getElementById('gymSets').value) || 1;
+  if (!ex) return;
+  for (let i=0;i<sets;i++) state.gym.sets.push({ex, wt, reps});
+  document.getElementById('gymExercise').value = '';
+  document.getElementById('gymWeight').value = '';
+  document.getElementById('gymReps').value = '';
+  document.getElementById('gymSets').value = '3';
+  renderGymLog(); updateOverview(); saveState();
+}
+
+function logBodyWeight() {
+  const w = parseFloat(document.getElementById('bodyWeight').value);
+  if (!w) return;
+  state.gym.bodyWeight = w;
+  document.getElementById('m-weight').textContent = w.toFixed(1);
+  document.getElementById('bodyWeight').value = '';
+  saveState(); updateOverview();
+}
+
+function renderGymLog() {
+  const c = document.getElementById('gymLogCard');
+  const d = document.getElementById('gymLog');
+  if (!state.gym.sets.length) { c.style.display='none'; return; }
+  c.style.display = 'block';
+  const grouped = {};
+  state.gym.sets.forEach(s => { if (!grouped[s.ex]) grouped[s.ex]=[]; grouped[s.ex].push(s); });
+  d.innerHTML = Object.entries(grouped).map(([ex,sets]) =>
+    `<div class="log-item"><strong>${ex}</strong> · ${sets.length} sets · ${sets[0].reps} reps @ ${sets[0].wt} kg</div>`
+  ).join('');
+  document.getElementById('m-sets').textContent = state.gym.sets.length;
+  document.getElementById('m-workouts').textContent = Object.keys(grouped).length;
+}
+
+function renderHabits() {
+  const d = document.getElementById('habitList');
+  if (!state.growth.habits.length) { d.innerHTML='<div style="font-size:13px;color:var(--muted)">No habits yet.</div>'; return; }
+  d.innerHTML = state.growth.habits.map((h,i) => `<div class="habit-row">
+    <div class="check-box ${h.done?'done':''}" onclick="toggleHabit(${i})">
+      ${h.done?`<svg viewBox="0 0 14 14" fill="none"><polyline points="2,7 5.5,10.5 12,3" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round"/></svg>`:''}
+    </div>
+    <div class="check-label ${h.done?'done':''}" style="flex:1">${h.name}</div>
+    <button class="del-btn" onclick="removeHabit(${i})">×</button>
+  </div>`).join('');
+  const done = state.growth.habits.filter(h=>h.done).length;
+  document.getElementById('m-habits').textContent = done + '/' + state.growth.habits.length;
+  updateOverview();
+}
+
+function toggleHabit(i) { state.growth.habits[i].done=!state.growth.habits[i].done; renderHabits(); saveState(); }
+function removeHabit(i) { state.growth.habits.splice(i,1); renderHabits(); saveState(); }
+function addHabit() {
+  const v=document.getElementById('newHabit').value.trim(); if(!v)return;
+  state.growth.habits.push({name:v,done:false}); document.getElementById('newHabit').value=''; renderHabits(); saveState();
+}
+
+function renderGoals() {
+  const d = document.getElementById('goalList');
+  if (!state.growth.goals.length) { d.innerHTML='<div style="font-size:13px;color:var(--muted)">No goals yet.</div>'; return; }
+  d.innerHTML = state.growth.goals.map((g,i) => `<div class="habit-row">
+    <div class="check-box ${g.done?'done':''}" onclick="toggleGoal(${i})">
+      ${g.done?`<svg viewBox="0 0 14 14" fill="none"><polyline points="2,7 5.5,10.5 12,3" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round"/></svg>`:''}
+    </div>
+    <div class="check-label ${g.done?'done':''}" style="flex:1">${g.name}</div>
+    <button class="del-btn" onclick="removeGoal(${i})">×</button>
+  </div>`).join('');
+  document.getElementById('m-goals').textContent = state.growth.goals.length;
+  updateOverview();
+}
+
+function toggleGoal(i) { state.growth.goals[i].done=!state.growth.goals[i].done; renderGoals(); saveState(); }
+function removeGoal(i) { state.growth.goals.splice(i,1); renderGoals(); saveState(); }
+function addGoal() {
+  const v=document.getElementById('newGoal').value.trim(); if(!v)return;
+  state.growth.goals.push({name:v,done:false}); document.getElementById('newGoal').value=''; renderGoals(); saveState();
+}
+
+function saveJournal() {
+  const v=document.getElementById('journalText').value.trim(); if(!v)return;
+  state.growth.journal=v; document.getElementById('m-journal').textContent='Saved ✓'; saveState(); updateOverview();
+}
+
+function updateOverview() {
+  const godScore = Math.round(((state.god.prayers.length/3)*0.6 + (state.god.bibleMin>0?0.4:0))*100);
+  const gymScore = state.gym.sets.length > 0 ? 100 : 0;
+  const habTotal = state.growth.habits.length;
+  const habDone = state.growth.habits.filter(h=>h.done).length;
+  const growthScore = habTotal > 0 ? Math.round((habDone/habTotal)*100) : (state.growth.journal?50:0);
+  const overall = Math.round((godScore + gymScore + growthScore) / 3);
+
+  document.getElementById('ov-score').textContent = overall + '%';
+  document.getElementById('ov-days').textContent = state.daysTracked || 1;
+  document.getElementById('ov-best').textContent = state.bestStreak || 0;
+  document.getElementById('ov-week').textContent = (state.weekDays||0) + '/7';
+
+  document.getElementById('progressBars').innerHTML = [
+    {label:'God ✝', score:godScore},
+    {label:'Gym ⚡', score:gymScore},
+    {label:'Growth 🌱', score:growthScore}
+  ].map(b=>`<div class="prog-row">
+    <div class="prog-header"><span class="prog-name">${b.label}</span><span class="prog-pct">${b.score}%</span></div>
+    <div class="prog-bg"><div class="prog-fill" style="width:${b.score}%"></div></div>
+  </div>`).join('');
+}
+
+function openReflect() {
+  const god = `${state.god.prayers.length}/3 prayers, ${state.god.bibleMin} min Bible`;
+  const gym = state.gym.sets.length + ' sets logged' + (state.gym.bodyWeight ? ' (body: '+state.gym.bodyWeight+'kg)':'');
+  const habDone = state.growth.habits.filter(h=>h.done).map(h=>h.name).join(', ') || 'none';
+  const journal = state.growth.journal || '(not written yet)';
+  alert('Copy this summary and paste it to Claude.ai for your reflection:\n\nMy day:\n- God: ' + god + '\n- Gym: ' + gym + '\n- Habits done: ' + habDone + '\n- Journal: ' + journal);
+}
+
+function switchTab(id, el) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('sec-'+id).classList.add('active');
+}
+
+renderGodChecks();
+renderGodLog();
+renderHabits();
+renderGoals();
+renderGymLog();
+if (state.growth.journal) document.getElementById('journalText').value = state.growth.journal;
+if (state.gym.bodyWeight) document.getElementById('m-weight').textContent = state.gym.bodyWeight.toFixed(1);
+updateOverview();
+</script>
+</body>
+</html>
